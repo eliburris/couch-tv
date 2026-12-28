@@ -43,3 +43,52 @@ html.entertainment #shelf-section { top:auto!important;bottom:19vh!important;lef
 .ent-fullphoto img { width:100%;height:65vh;object-fit:contain }
 .ent-note:empty { display:none }
 @media(prefers-reduced-motion:reduce){html.entertainment #grid .ent-route .face { transition:none }}
+
+/* Ten-foot layout: 16:9 safe margins, six usable tiles and a single content shelf. */
+html.entertainment #grid { grid-template-columns:repeat(6,10.4vw)!important;grid-auto-rows:5vw!important;gap:.55vw!important;padding:.65vw!important;border-radius:1.8vw }
+html.entertainment #grid .ent-route { width:10.4vw!important;height:5vw!important }
+html.entertainment #grid .ent-route .face svg { width:1.65vw;height:1.65vw }
+html.entertainment #grid .ent-route .face span { font-size:1.1vw;letter-spacing:.01em }
+html.entertainment #grid .ent-route.focus .face { background:#e8edf4;color:#141820 }
+html.entertainment #apps-section { bottom:4.2vh!important }
+html.entertainment #shelf-section { bottom:18vh!important }
+html.entertainment #shelf .ent-resume { width:16vw;flex:none;outline:none;transform:none;overflow:visible }
+.ent-resume-art { height:9vw;position:relative;overflow:hidden;border-radius:.7vw;background:#212630;box-shadow:0 0 .5vw #0005 }
+.ent-resume-art img { width:100%;height:100%;object-fit:cover }
+.ent-resume-bar { position:absolute;height:.25vw;bottom:.55vw;left:.6vw;right:.6vw;background:#ffffff44;border-radius:1vw;overflow:hidden }
+.ent-resume-bar i { display:block;background:#f5f7fa;height:100% }
+.ent-resume strong,.ent-resume small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.12vw;line-height:1.5;text-shadow:0 1px 8px #000 }
+.ent-resume small { font-size:.85vw;color:#ddd }
+.ent-resume.focus .ent-resume-art { outline:.17vw solid #fff;outline-offset:.2vw }
+#entertainment-page { padding:4vh 5vw 5vh;overflow-y:auto;scrollbar-width:none }
+.ent-head { margin-bottom:1.6vh }
+.ent-hero { min-height:27vh;background-color:#171c25;background-position:center 46%;padding:2.5vh 2vw }
+.ent-hero h2 { font-size:3.35vw;max-width:43vw;line-height:1.06 }
+.ent-hero p { font-size:1.23vw;max-width:42vw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden }
+.ent-head h1 { font-size:2.3vw }
+.ent-tabs { overflow-x:auto;scrollbar-width:none;padding:.35vw .25vw;margin:1.35vh 0 }
+.ent-tabs .ent-control { font-size:1.1vw;padding:.65vw .95vw;background:transparent;color:#b8bec9;border:1px solid transparent }
+.ent-tabs .ent-control.selected { color:#f5f6f8;background:#222832;border-color:#ffffff1f }
+.ent-tabs .ent-control.focus { color:white;outline:.13vw solid white;outline-offset:0 }
+.ent-list-head { display:flex;justify-content:space-between;align-items:center;margin-top:1vh }
+.ent-list-head h3 { margin:0!important }.ent-list-head span { color:#a9b2bf;font-size:1vw }
+.ent-posters { gap:1vw;margin-top:.6vh;padding:.5vw .4vw .8vw }
+.ent-poster { width:12.3vw }
+.ent-poster-art { height:18.45vw;aspect-ratio:auto }
+.ent-poster.focus { box-shadow:none;outline:none }
+.ent-poster.focus .ent-poster-art { outline:.16vw solid white;outline-offset:.2vw }
+.ent-noart { display:block;font-size:1.3vw;padding:1vw;color:#c0c8d2 }
+.ent-note { font-size:1.1vw;line-height:1.5 }
+.ent-episodes,.ent-photos { flex-wrap:wrap;max-width:90vw }
+.ent-episodes .ent-control { max-width:85vw;white-space:normal;text-align:left }
+.ent-entry { max-width:90vw;margin:4vh auto }
+.ent-entry h2 { font-size:2.5vw;margin:0 0 1vh }
+.ent-entry-value { min-height:3vw;background:#222833;color:white;padding:1vw;border-radius:.6vw;overflow-wrap:anywhere }
+.ent-keyboard { flex-wrap:wrap;gap:.5vw;margin:1vh 0 }
+.ent-keyboard .ent-control { font-size:1.1vw;min-width:2.25vw;padding:.5vw .65vw }
+.ent-confirm { padding:1.5vw;background:#242a34;border-radius:1vw;max-width:55vw }
+.ent-answer { white-space:pre-wrap;line-height:1.5;background:#1b2029;padding:1.25vw;border-radius:.8vw;max-width:72vw!important }
+.ent-player h2 { font-size:1.8vw;margin:0 0 1vh }
+#ent-video-host { height:66vh;background:#050608;border-radius:.5vw;display:flex;justify-content:center;align-items:center }
+#ent-video-host video { width:100%;height:100%;object-fit:contain }
+.ent-discover { padding:2vh 0 }.ent-discover h2 { font-size:3vw;margin:0 }

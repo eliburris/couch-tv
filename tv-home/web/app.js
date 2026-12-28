@@ -5872,6 +5872,15 @@
   function renderShelf() { renderShelfCards(); followOpened(); }
   function renderShelfCards() {
     var track = $("shelf");
+    if (ENT) {
+      var media = guestModeOn() || kidsOn() ? [] : window.Entertainment.resume(MOCK, function () { renderShelf(); paintFocus(); });
+      data.shows = media;
+      $("shelf-title").textContent = "Continue watching";
+      $("shelf-section").classList.toggle("empty", !media.length);
+      track.innerHTML = media.map(window.Entertainment.resumeHTML).join("");
+      shelfEls = Array.prototype.slice.call(track.children);
+      return;
+    }
     if (document.documentElement.classList.contains("aerial-mode")) frostNudge(true);   // new cards: the frost finds them again
     document.documentElement.classList.toggle("kw-poster", nightPosters());
     if (guestModeOn()) {
@@ -7841,11 +7850,11 @@
   }
 
   // Entertainment pages take the existing remote engine's movement, OK and Back calls.
-  function openEntertainment(route) {
-    if (route === "home" || kidsOn()) return;
+  function openEntertainment(route, initial) {
+    if (route === "home" || kidsOn() || guestModeOn()) return;
     var previous = zone;
     zone = "entertainment"; clearFocus();
-    if (!window.Entertainment.open(route, MOCK, function () { zone = previous; paintFocus(); })) { zone = previous; paintFocus(); }
+    if (!window.Entertainment.open(route, MOCK, function () { zone = previous; paintFocus(); }, initial)) { zone = previous; paintFocus(); }
   }
 
   // ---------------- actions ----------------
@@ -7853,7 +7862,7 @@
   // there is nothing to pick up here, and then the press counts as a normal OK.
   function hold() {
     touched = true;
-    if (zone === "entertainment" || (ENT && zone === "grid")) return false;
+    if (zone === "entertainment" || (ENT && (zone === "grid" || zone === "shelf"))) return false;
     if (zone === "settings") return setHold();
     if (zone === "gear" || zone === "smart" || zone === "remind" || zone === "updask" || zone === "inputs" || zone === "shelfmenu") return false;
     if (lift) { dropLift(); return true; }
@@ -7906,6 +7915,7 @@
     }
     if (zone === "live") { openLive(); return; }
     if (zone === "shelf") {
+      if (ENT) { var media = data.shows[s]; if(media) openEntertainment(media.kind === "movie" ? "movies" : "shows", media); return; }
       if (cardAt(s)) { openCard(cardAt(s)); return; }
       var it = data.shows[s];
       if (!it) return;

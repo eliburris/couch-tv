@@ -15,7 +15,7 @@ function mount(){
     return {querySelectorAll:()=>buttons};
   });}};
   const window={};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../web/entertainment.js'),'utf8'),{window,document:{getElementById:()=>panel,documentElement:{classList:{add(){},remove(){}}},addEventListener(){}}});
+  vm.runInNewContext(fs.readFileSync(require.resolve('../web/entertainment.js'),'utf8'),{window,clearInterval(){},document:{getElementById:()=>panel,documentElement:{classList:{add(){},remove(){}}},addEventListener(){}}});
   return {app:window.Entertainment,panel};
 }
 test('movie navigation, detail, back and restoration in stubbed DOM',()=>{
@@ -26,7 +26,7 @@ test('movie navigation, detail, back and restoration in stubbed DOM',()=>{
   assert.match(panel.innerHTML,/Beneath the Tide/);
   assert.match(panel.innerHTML,/Request \(demo\)/);
   app.activate();assert.match(panel.innerHTML,/no playback, request or download was started/);
-  app.back();assert.match(panel.innerHTML,/Recommended/);
+  app.back();assert.match(panel.innerHTML,/Browse titles/);
   app.back();assert.equal(closed,1);assert.equal(panel.hidden,true);
 });
 test('unconnected mode never presents invented catalog or actions',()=>{
@@ -36,5 +36,5 @@ test('unconnected mode never presents invented catalog or actions',()=>{
   assert.doesNotMatch(panel.innerHTML,/The Far Shore|Play \(demo\)|Request \(demo\)/);
   app.close();
   app.open('cast',false,()=>{});
-  assert.match(panel.innerHTML,/Receiver status is not verified/);
+  assert.match(panel.innerHTML,/Receiver and session status are unverified/);
 });

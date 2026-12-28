@@ -26,3 +26,13 @@ Run `node --test tv-home/tests/entertainment.test.cjs` and `node --check tv-home
 4. Finish server plan: Debian bare metal, SSD + 8 TB drive, Docker Compose, Jellyfin, Sonarr, Radarr, Seerr, Prowlarr, Bazarr, Jellystat, Immich, Audiobookshelf and Nord Meshnet. No local AI or Home Assistant. Keep remote access limited to authorized devices; do not forward bridge/debug ports to the public internet.
 
 Do not install on a TV or change its OEM launcher until hardware and restore steps have been verified and approved.
+
+## Milestone 2 — media interface and server adapters
+
+The development branch now also includes the companion gateway in [entertainment-server](../../entertainment-server/README.md). The six-page interface uses a 16:9 safe-area layout, a resume shelf, search, genre and availability filtering, paginated catalog results, status-aware details, a session demo and server-persistent watchlist, season/episode browsing, explicit movie and fully missing-series request confirmation, album/video browsing, a direct-play WebView player, and opt-in cloud text/voice.
+
+The previous disconnected state now offers device pairing. Real services **are not presently connected**. The app's real-mode server paths require a same-origin authenticated HTTPS deployment, an explicit dedicated TV identity and authorized service credentials. Demo mode requires none. On a complete checkout run the preview command above. The original Couch TV look remains available using `couch-original=1`. The TV-side controls consume the same code in either mode; real mode never falls back to invented media. The current home CSS is scaled to 1080p/4K using viewport-relative tokens; actual visual calibration is still pending.
+
+Test results: Node syntax and seven initial node tests, and eight server adapter tests with mock upstreams. No Docker build, Android build, full browser render, real media service, cloud call, Google Cast session, or hardware microphone was verified. Advanced playback formats, native Media3/Jellyfin handoff, technical statistics, full season availability reconciliation, native voice permission, wake word, and hardware casting remain future validation/tasks.
+
+Important: one configured user identity and limited allowed photo albums; no Home Assistant, no dedicated audio page, no local AI. Private profile isolation is not implemented, so use only a single authorized TV account until it is added.
