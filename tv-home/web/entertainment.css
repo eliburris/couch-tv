@@ -1,0 +1,45 @@
+/* Original entertainment-specific treatment over Couch TV's scene and home engine. */
+html.entertainment #apps-section { top:auto!important;bottom:4.3vh!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important }
+html.entertainment #grid { display:grid!important;grid-template-columns:repeat(6,12.5vw)!important;grid-auto-rows:6.5vw!important;gap:.7vw!important;padding:.7vw!important;width:auto!important;max-width:none!important;border-radius:2vw;background:rgba(16,18,23,.69);box-shadow:0 12px 46px #0006;border:1px solid #ffffff22;backdrop-filter:blur(16px) }
+html.entertainment #grid .ent-route { width:12.5vw!important;height:6.5vw!important;transform:none!important;opacity:1!important }
+html.entertainment #grid .ent-route .face { position:absolute;inset:0;border-radius:1.35vw!important;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45vw;box-shadow:none;color:#f2f4f8;transition:background .16s;overflow:visible }
+html.entertainment #grid .ent-route .face::after { display:none }
+html.entertainment #grid .ent-route .face svg { width:2.1vw;height:2.1vw }
+html.entertainment #grid .ent-route .face span { font-size:1.25vw;font-weight:600 }
+html.entertainment #grid .ent-route.focus .face { background:#f4f5f7;color:#12151b;box-shadow:0 5px 18px #0004 }
+html.entertainment #live-section,html.entertainment #np,html.entertainment #np-slot,html.entertainment #mood { display:none!important }
+html.entertainment #apps-section #hint { display:none }
+html.entertainment #shelf-section { top:auto!important;bottom:19vh!important;left:5vw!important;right:5vw!important;width:auto!important;margin:0!important;transform:none!important }
+#entertainment-page[hidden] { display:none!important }
+#entertainment-page { position:fixed;inset:0;z-index:900;overflow:auto;background:#101216;color:#f5f6f8;padding:4vh 5vw;box-sizing:border-box;font-family:inherit;font-size:1.35vw;text-align:left }
+.ent-page-open .home,.ent-page-open .top,.ent-page-open .mood { visibility:hidden }
+.ent-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh }
+.ent-head h1 { font-size:2.6vw;font-weight:650;margin:0;letter-spacing:-.055em }
+.ent-head span,.ent-muted,.ent-note { color:#b0b4be;font-size:1.3vw }
+.ent-hero { background-size:cover;background-position:center 42%;min-height:30vh;display:flex;align-items:flex-end;padding:2vh 2vw;box-sizing:border-box;border-radius:1vw }
+.ent-hero>div { max-width:55vw }
+.ent-hero h2,.ent-intro h2 { font-size:3.6vw;line-height:1.05;letter-spacing:-.055em;margin:.6vh 0 1vh }
+.ent-hero p,.ent-intro p { font-size:1.45vw;line-height:1.45;max-width:48vw;margin:.5vh 0 1vh }
+.ent-meta,.ent-availability { color:#c7ccd5;font-size:1.2vw }
+.ent-row { display:flex;gap:1vw;align-items:flex-start;margin:2vh 0 }
+.ent-control { border:0;border-radius:.65vw;padding:.8vw 1.4vw;background:#282c34;color:#f5f6f8;font:inherit;cursor:pointer;outline:0;flex:none }
+.ent-control.selected { background:#3b414c }
+.ent-control.focus { outline:.15vw solid #fff;outline-offset:.18vw;box-shadow:0 .35vw 1.5vw #0005 }
+.ent-tabs { margin-top:2vh }
+.ent-tabs .ent-control { font-size:1.25vw }
+#entertainment-page h3 { font-size:1.65vw;margin:2vh 0 0 }
+.ent-posters { overflow-x:auto;overflow-y:hidden;padding:.7vw .4vw 1vw;scrollbar-width:none }
+.ent-poster { width:13.1vw;text-align:left;background:none;padding:0;overflow:hidden }
+.ent-poster-art { position:relative;aspect-ratio:2/3;background:#272a31;border-radius:.7vw;overflow:hidden }
+.ent-poster-art img { width:100%;height:100%;object-fit:cover }
+.ent-status { position:absolute;top:.5vw;right:.5vw;min-width:1.65vw;height:1.65vw;line-height:1.65vw;border-radius:50%;background:#12151bdd;text-align:center;font-size:1vw;color:#fff }
+.ent-status.available { color:#ace4ba }
+.ent-poster strong,.ent-poster small { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.5vh .35vw }
+.ent-poster strong { font-size:1.25vw }.ent-poster small { color:#b0b4be;font-size:1.05vw }
+.ent-intro { padding:8vh 0 5vh;max-width:60vw }
+.ent-cast-icon svg { width:4vw;height:4vw;color:#bdcadd;margin-bottom:2vh }
+.ent-photo { width:20vw;padding:0;overflow:hidden;background:#222 }
+.ent-photo img { width:100%;aspect-ratio:16/9;object-fit:cover;display:block }
+.ent-fullphoto img { width:100%;height:65vh;object-fit:contain }
+.ent-note:empty { display:none }
+@media(prefers-reduced-motion:reduce){html.entertainment #grid .ent-route .face { transition:none }}

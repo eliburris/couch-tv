@@ -7,6 +7,9 @@
   var TV = window.TVOS || null;
   var Q = location.search;
   var MOCK = /[?&]mock\b/.test(Q);
+  // Entertainment fork: keep original home available for regression testing.
+  var ENT = !!window.Entertainment && !/[?&]couch-original=1(?:&|$)/.test(Q);
+  if (ENT) document.documentElement.classList.add("entertainment");
   var PREVIEW = /[?&]preview\b/.test(Q);
   var API = decodeURIComponent((Q.match(/[?&]api=([^&]+)/) || [])[1] || "");
   // the LG and Samsung apps build the key in rather than put it in the page's address, and theirs
@@ -1281,6 +1284,7 @@
   // puts the loop's clip, scrim and glass in their place. html.theme-loop and body.theme-loop carry
   // its rules in app.css; the Night, Classic and OLED looks keep theirs.
   function setLook(theme) {
+    if (ENT) theme = "night";
     THEME = theme;
     LOOP = THEME === "loop";
     NIGHT = THEME === "night" || LOOP;
@@ -3745,6 +3749,7 @@
   }
 
   function npVisible() {
+    if (ENT) return false;
     if (!music) return false;
     if (music.isSpotify) {
       if (!SPOTIFY.enabled || !SPOTIFY.show_card) return false;
@@ -4987,7 +4992,7 @@
   document.addEventListener("webOSRelaunch", devResume);
   // the home's own quick buttons this TV can do; quickCan: one button this TV can do (the Quick buttons
   // widget leaves out the rest)
-  function quickVisible() { return QUICK.filter(quickCan); }
+  function quickVisible() { return ENT ? ["ent-ai", "ent-settings"] : QUICK.filter(quickCan); }
   function quickCan(q) {
     {
       if (q === "sleep") return !OFFLINE || nativeSleep();
@@ -5029,7 +5034,11 @@
     var m = minutesLeft();
     vis.forEach(function (q) {
       var el = $("q-" + q);
-      if (q === "sleep") {
+      if (q === "ent-ai" || q === "ent-settings") {
+        var name = q === "ent-ai" ? "Assistant" : "Settings";
+        el.innerHTML = (q === "ent-ai" ? window.Entertainment.icon("ai") : ICONS.gear) + "<span>" + name + "</span>";
+        el.setAttribute("aria-label", name);
+      } else if (q === "sleep") {
         // Loop: the minutes left replace the glyph, in the accent (app.css .qmin)
         el.innerHTML = (LOOP && m ? '<b class="qmin">' + m + "</b>" : ICONS.moon) + "<span>" + esc(m ? t(NIGHT ? "off_in_night" : "off_in", { m: m }) : t("sleep_timer")) + "</span>";
         el.classList.toggle("set", !!m);
@@ -5444,7 +5453,9 @@
   }
   function quickAction(one) {
     var q = one || quickVisible()[qi];
-    if (q === "sleep") openMenu();
+    if (q === "ent-ai") openEntertainment("assistant");
+    else if (q === "ent-settings") openSettings();
+    else if (q === "sleep") openMenu();
     else if (q === "picture") togglePicture();
     else if (q === "look") toggleLook();
     else if (q === "soundscape") cycleSoundscape();
@@ -5960,7 +5971,7 @@
     var c = HOME.twitch_live;
     return c && typeof c === "object" && c.enabled !== false && TV && TV.twitchLive ? c : null;
   }
-  function liveReach() { return NIGHT && !LOOP && !expanded && !kidsOn() && liveEls.length > 0; }
+  function liveReach() { return !ENT && NIGHT && !LOOP && !expanded && !kidsOn() && liveEls.length > 0; }
   function liveFavs() { var c = liveSettings(); return c && Array.isArray(c.favourites) ? c.favourites.map(function (x) { return String(x).toLowerCase(); }) : []; }
   function liveCount(n) {
     n = Math.max(0, +n || 0);
@@ -6365,6 +6376,7 @@
   }
 
   function gridList() {
+    if (ENT) return window.Entertainment.dockItems();
     if (NIGHT) return dockList();
     var apps = shownApps().filter(function (a) { return a.package !== SETTINGS_PKG; });
     var list = apps.filter(function (a) { return !tucked(a); });
@@ -6901,6 +6913,7 @@
   function dockTileRem() { return DOCK_BANNERS ? 12.5 : 7; }
 
   function appHTML(it) {
+    if (it.kind === "entertainment") return window.Entertainment.dockHTML(it);
     if (NIGHT) return dockHTML(it);
     var face;
     if (it.kind === "screen") face = toolFace("screen");
@@ -7006,7 +7019,10 @@
     gridItems = gridList();
     // before anyone has pressed a key, a design's dock starts on its first app (or More apps), not Settings
     if (!touched && !expanded && zone === "grid" && g === 0 && typeof CouchDesign !== "undefined" && CouchDesign.on() && CouchDesign.startIndex) g = CouchDesign.startIndex(gridItems);
-    if (NIGHT) {
+    if (ENT) {
+      GRID_COLS = 6;
+      $("grid").style.gridTemplateColumns = "repeat(6, 12.5vw)";
+    } else if (NIGHT) {
       // the dock is as wide as what is in it; More apps uses all twelve columns
       // wide banner tiles: six to a row; the dock shows its first row and the rest wait below the screen
       GRID_COLS = DOCK_BANNERS ? Math.max(1, Math.min(BANNER_COLS, gridItems.length))
@@ -7191,13 +7207,14 @@
   }
 
   function paintFocus() {
+    if (zone === "entertainment") { clearFocus(); window.Entertainment.paint(); setTimeout(announceFocus, 0); return; }
     // the frost follows a move only where panels move: the cards (they grow, the rows slide) and the people
     // and buttons. Along the dock nothing frosted moves (the icons grow inside the still dock), and
     // measuring every panel on every dock press kept the loop running the whole time.
     if (FROST && (zone !== "grid" || FROST.zone !== "grid") && document.documentElement.classList.contains("aerial-mode")) frostNudge(false);
     if (FROST) FROST.zone = zone;
     setTimeout(announceFocus, 0);
-    if (DOCK_MAC) setTimeout(magnify, 0);   // after this paint has put the focus class where it belongs
+    if (DOCK_MAC && !ENT) setTimeout(magnify, 0);   // after this paint has put the focus class where it belongs
     saveFocusSoon();
     followSync();   // the row follows the app tile the remote is on (home.shelf_follows_app)
     if (musicPopReady) musicPopWarmth(musicPopOn() && (zone === "np" || zone === "musicpop"));
@@ -7298,6 +7315,7 @@
   function gridKey(it) { return it ? it.kind + ":" + (it.package || it.id || it.name) : ""; }
   function move(dx, dy) {
     touched = true;
+    if (zone === "entertainment") { window.Entertainment.move(dx, dy); return; }
     if (document.documentElement.dir === "rtl") dx = -dx;
     if (zone === "settings") { setMove(dx, dy); return; }
     if (zone === "smart") { window.smartHome.move(dx, dy); return; }
@@ -7659,6 +7677,7 @@
   // where a list of n entries goes round to: forwards to the first, backwards to the last
   function wrapIndex(n, d) { return d > 0 ? 0 : Math.max(0, n - 1); }
   function wrapRound(dx, dy) {
+    if (zone === "entertainment") return;
     if (document.documentElement.dir === "rtl") dx = -dx;
     if (lift || plift || SET.lift) return;   // carrying something: the ends stay the ends
     if (zone === "smart" || zone === "ambient" || zone === "musicpop") return;   // they keep their own focus
@@ -7708,6 +7727,7 @@
   // Start on the chosen place (home.start_focus): people (default, as before), keep_watching or apps (#211).
   function startFocus() {
     s = 0; g = 0;
+    if (ENT) { zone = "grid"; return; }
     if (ambientOpen && ambientOn() && npVisible()) {
       zone = "ambient";   // the music screen is up: the remote stays on it
     } else if (START_FOCUS === "apps") {
@@ -7777,6 +7797,7 @@
   }
 
   function goHome() {
+    if (zone === "entertainment") { window.Entertainment.back(); return; }
     if (zone === "welcome") { welcomeChoose(1); return; }   // Back on the first-run welcome: Couch Original
     if (zone === "makeit") { makeitClose(); return; }       // Back on Make it yours: closed for good
     if (screenOffActive) {
@@ -7819,11 +7840,20 @@
     paintFocus();
   }
 
+  // Entertainment pages take the existing remote engine's movement, OK and Back calls.
+  function openEntertainment(route) {
+    if (route === "home" || kidsOn()) return;
+    var previous = zone;
+    zone = "entertainment"; clearFocus();
+    if (!window.Entertainment.open(route, MOCK, function () { zone = previous; paintFocus(); })) { zone = previous; paintFocus(); }
+  }
+
   // ---------------- actions ----------------
   // A long press of OK (or the Menu key): pick up an app or a name to move it. Returns false when
   // there is nothing to pick up here, and then the press counts as a normal OK.
   function hold() {
     touched = true;
+    if (zone === "entertainment" || (ENT && zone === "grid")) return false;
     if (zone === "settings") return setHold();
     if (zone === "gear" || zone === "smart" || zone === "remind" || zone === "updask" || zone === "inputs" || zone === "shelfmenu") return false;
     if (lift) { dropLift(); return true; }
@@ -7840,6 +7870,7 @@
 
   function activate() {
     touched = true;
+    if (zone === "entertainment") { window.Entertainment.activate(); return; }
     if (zone === "settings") { setActivate(); return; }
     if (zone === "smart") { window.smartHome.ok(); return; }
     if (zone === "remind") { window.Reminders.ok(); return; }
@@ -7902,6 +7933,7 @@
     }
     var a = gridItems[g], el = gridEls[g];
     if (!a) return;
+    if (a.kind === "entertainment") { openEntertainment(a.id); return; }
     // Back from More apps lands on the More apps tile it was opened from, with the focus showing
     if (a.kind === "more") { dockBack = gridKey(a); expanded = true; renderGrid(); paintFocus(); return; }
     if (a.kind === "gear") { openGear(); return; }
@@ -11141,6 +11173,8 @@
   // open the gear menu (#158). So 176 only counts when the key is not a media key.
   function isSettings(e) { return e.key === "Settings" || e.key === "TvSettings" || (e.keyCode === 176 && !/^Media/.test(e.key || "")); }
   function settingsKey() {
+    if (ENT && zone === "entertainment") { window.Entertainment.close(); openSettings(); return; }
+    if (ENT && zone !== "settings" && ["grid", "shelf", "quick", "people"].indexOf(zone) >= 0 && !kidsOn()) { openSettings(); return; }
     // the first-run welcome: Home settings stays one press away (the welcome counts as answered)
     if (zone === "welcome") { welcomeClose("settings"); startFocus(); paintFocus(); }
     if (zone === "makeit") makeitClose();
