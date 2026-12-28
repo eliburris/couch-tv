@@ -36,3 +36,7 @@ The previous disconnected state now offers device pairing. Real services **are n
 Test results: Node syntax and seven initial node tests, and eight server adapter tests with mock upstreams. No Docker build, Android build, full browser render, real media service, cloud call, Google Cast session, or hardware microphone was verified. Advanced playback formats, native Media3/Jellyfin handoff, technical statistics, full season availability reconciliation, native voice permission, wake word, and hardware casting remain future validation/tasks.
 
 Important: one configured user identity and limited allowed photo albums; no Home Assistant, no dedicated audio page, no local AI. Private profile isolation is not implemented, so use only a single authorized TV account until it is added.
+
+## Owner-selected Couch TV Studio design
+
+The exact Studio export is stored in `couch-night-design.json`. Entertainment mode uses that design as its default if the home has no configured design. Couch TV's renderer owns the clock depth, classic dock, original scene and glass artwork, typography, focus behavior and Keep watching card layout. The custom route icons and title/progress data use the native tile structures. The private browser preview bundles the original 1080p scene assets and fonts; the full checkout has the higher-resolution variants. The browser preview uses sample media, with no live services connected.

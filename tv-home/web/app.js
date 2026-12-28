@@ -1065,6 +1065,7 @@
   // this TV (kept by the bridge too when there is one), then ?theme= for a preview. docs/CONFIG.md.
   function readConfig() {
     CFG = window.COUCH_CONFIG || {};
+    if (ENT && !CFG.design) CFG = Object.assign({}, CFG, { design: Object.assign({}, window.Entertainment.design, {owner_config: true}) });
     // Couch TV Studio is opt in (designer-gate.js): until the person at this TV turns it on, no design
     // reaches design.js at all and the home is exactly as it was. A design got by code at this TV
     // (design-code.js, Settings, More, Designs, Get a design) wins over one in config.json; it is
@@ -5877,7 +5878,7 @@
       data.shows = media;
       $("shelf-title").textContent = "Continue watching";
       $("shelf-section").classList.toggle("empty", !media.length);
-      track.innerHTML = media.map(window.Entertainment.resumeHTML).join("");
+      track.innerHTML = media.map(function (m) { return window.Entertainment.resumeHTML(m, NIGHT); }).join("");
       shelfEls = Array.prototype.slice.call(track.children);
       return;
     }

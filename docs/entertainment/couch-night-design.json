@@ -1,0 +1,17 @@
+{
+  "design": {
+    "v": 1,
+    "home": {
+      "dock": "classic"
+    },
+    "elements": {
+      "clock": {
+        "at": "scene",
+        "behind": true
+      }
+    },
+    "apps": {
+      "tiles": {}
+    }
+  }
+}

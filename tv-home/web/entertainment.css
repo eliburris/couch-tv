@@ -1,15 +1,6 @@
-/* Original entertainment-specific treatment over Couch TV's scene and home engine. */
-html.entertainment #apps-section { top:auto!important;bottom:4.3vh!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:auto!important }
-html.entertainment #grid { display:grid!important;grid-template-columns:repeat(6,12.5vw)!important;grid-auto-rows:6.5vw!important;gap:.7vw!important;padding:.7vw!important;width:auto!important;max-width:none!important;border-radius:2vw;background:rgba(16,18,23,.69);box-shadow:0 12px 46px #0006;border:1px solid #ffffff22;backdrop-filter:blur(16px) }
-html.entertainment #grid .ent-route { width:12.5vw!important;height:6.5vw!important;transform:none!important;opacity:1!important }
-html.entertainment #grid .ent-route .face { position:absolute;inset:0;border-radius:1.35vw!important;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45vw;box-shadow:none;color:#f2f4f8;transition:background .16s;overflow:visible }
-html.entertainment #grid .ent-route .face::after { display:none }
-html.entertainment #grid .ent-route .face svg { width:2.1vw;height:2.1vw }
-html.entertainment #grid .ent-route .face span { font-size:1.25vw;font-weight:600 }
-html.entertainment #grid .ent-route.focus .face { background:#f4f5f7;color:#12151b;box-shadow:0 5px 18px #0004 }
-html.entertainment #live-section,html.entertainment #np,html.entertainment #np-slot,html.entertainment #mood { display:none!important }
-html.entertainment #apps-section #hint { display:none }
-html.entertainment #shelf-section { top:auto!important;bottom:19vh!important;left:5vw!important;right:5vw!important;width:auto!important;margin:0!important;transform:none!important }
+/* Entertainment pages use the native Couch TV home dock and shelf. */
+html.entertainment #live-section,html.entertainment #np,html.entertainment #np-slot { display:none!important }
+html.entertainment .ent-route .face svg { width:47%;height:47% }
 #entertainment-page[hidden] { display:none!important }
 #entertainment-page { position:fixed;inset:0;z-index:900;overflow:auto;background:#101216;color:#f5f6f8;padding:4vh 5vw;box-sizing:border-box;font-family:inherit;font-size:1.35vw;text-align:left }
 .ent-page-open .home,.ent-page-open .top,.ent-page-open .mood { visibility:hidden }
@@ -42,24 +33,8 @@ html.entertainment #shelf-section { top:auto!important;bottom:19vh!important;lef
 .ent-photo img { width:100%;aspect-ratio:16/9;object-fit:cover;display:block }
 .ent-fullphoto img { width:100%;height:65vh;object-fit:contain }
 .ent-note:empty { display:none }
-@media(prefers-reduced-motion:reduce){html.entertainment #grid .ent-route .face { transition:none }}
 
 /* Ten-foot layout: 16:9 safe margins, six usable tiles and a single content shelf. */
-html.entertainment #grid { grid-template-columns:repeat(6,10.4vw)!important;grid-auto-rows:5vw!important;gap:.55vw!important;padding:.65vw!important;border-radius:1.8vw }
-html.entertainment #grid .ent-route { width:10.4vw!important;height:5vw!important }
-html.entertainment #grid .ent-route .face svg { width:1.65vw;height:1.65vw }
-html.entertainment #grid .ent-route .face span { font-size:1.1vw;letter-spacing:.01em }
-html.entertainment #grid .ent-route.focus .face { background:#e8edf4;color:#141820 }
-html.entertainment #apps-section { bottom:4.2vh!important }
-html.entertainment #shelf-section { bottom:18vh!important }
-html.entertainment #shelf .ent-resume { width:16vw;flex:none;outline:none;transform:none;overflow:visible }
-.ent-resume-art { height:9vw;position:relative;overflow:hidden;border-radius:.7vw;background:#212630;box-shadow:0 0 .5vw #0005 }
-.ent-resume-art img { width:100%;height:100%;object-fit:cover }
-.ent-resume-bar { position:absolute;height:.25vw;bottom:.55vw;left:.6vw;right:.6vw;background:#ffffff44;border-radius:1vw;overflow:hidden }
-.ent-resume-bar i { display:block;background:#f5f7fa;height:100% }
-.ent-resume strong,.ent-resume small { display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.12vw;line-height:1.5;text-shadow:0 1px 8px #000 }
-.ent-resume small { font-size:.85vw;color:#ddd }
-.ent-resume.focus .ent-resume-art { outline:.17vw solid #fff;outline-offset:.2vw }
 #entertainment-page { padding:4vh 5vw 5vh;overflow-y:auto;scrollbar-width:none }
 .ent-head { margin-bottom:1.6vh }
 .ent-hero { min-height:27vh;background-color:#171c25;background-position:center 46%;padding:2.5vh 2vw }
@@ -92,3 +67,9 @@ html.entertainment #shelf .ent-resume { width:16vw;flex:none;outline:none;transf
 #ent-video-host { height:66vh;background:#050608;border-radius:.5vw;display:flex;justify-content:center;align-items:center }
 #ent-video-host video { width:100%;height:100%;object-fit:contain }
 .ent-discover { padding:2vh 0 }.ent-discover h2 { font-size:3vw;margin:0 }
+
+/* Match the native translucent material on the entertainment pages. */
+#entertainment-page { background:linear-gradient(120deg,rgba(12,15,23,.96),rgba(18,20,29,.92));backdrop-filter:blur(2.5rem);-webkit-backdrop-filter:blur(2.5rem) }
+.ent-control:not(.ent-poster) { border-radius:1.1rem;background:rgba(255,255,255,.10) }
+.ent-control.focus:not(.ent-poster) { background:rgba(255,255,255,.89);color:#181923;outline:none }
+.ent-hero,.ent-poster-art { border-radius:1rem }

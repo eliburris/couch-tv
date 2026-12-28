@@ -1,6 +1,8 @@
 /* Entertainment fork: a service-independent preview. ES5 syntax for TV WebViews. */
 (function (root) {
   "use strict";
+  // Couch TV Studio export selected by the owner. The native renderer applies this design.
+  var design = {"v":1,"home":{"dock":"classic"},"elements":{"clock":{"at":"scene","behind":true}},"apps":{"tiles":{}}};
   var routes = [["home","Home"],["movies","Movies"],["shows","Shows"],["discover","Discover"],["photos","Photos"],["cast","Cast"]];
   var icons = {
     home:'<path d="M3 10 12 3l9 7v10H15v-6H9v6H3z"/>',
@@ -32,7 +34,7 @@
       (tab!=="Watchlist" || saved.indexOf(x.id)>=0);});
   }
   function dockItems(){return routes.map(function(r){return {kind:"entertainment",id:r[0],name:r[1]};});}
-  function dockHTML(it){return '<div class="tile app ent-route" data-ent-route="'+esc(it.id)+'" aria-label="'+esc(it.name)+'"><div class="face tool">'+icon(it.id)+'<span>'+esc(it.name)+'</span></div></div>';}
+  function dockHTML(it){return '<div class="tile app dock-ic ent-route" data-pkg="entertainment.'+esc(it.id)+'" data-ent-route="'+esc(it.id)+'" aria-label="'+esc(it.name)+'"><div class="face tool">'+icon(it.id)+'</div><div class="label"><span>'+esc(it.name)+'</span></div></div>';}
   statuses.unreleased=["◷","Unreleased"];
   var state=null,panel,rows=[],ri=0,ci=0,onClose,memory={},saved=[],generation=0,video=null,progressTimer=null,progressId=null,health={},voiceActive=false;
   var api=root.EntertainmentServices;
@@ -317,10 +319,11 @@
       api.call("/resume").then(function(r){resumeItems=r.items||[];resumeBusy=false;if(done)done();}).catch(function(){resumeItems=[];resumeBusy=false;if(done)done();});
     }return resumeItems;
   }
-  function resumeHTML(m){
+  function resumeHTML(m, night){
     var src=artwork(m,true)||artwork(m,false),pct=Math.round(Math.max(0,Math.min(1,m.progress||0))*100);
-    return '<div class="tile ent-resume" aria-label="'+esc(m.title)+', '+pct+' percent watched"><div class="ent-resume-art">'+(src?'<img src="'+esc(src)+'" alt="">':'')+'<div class="ent-resume-bar"><i style="width:'+pct+'%"></i></div></div><strong>'+esc(m.title)+'</strong><small>'+pct+'% watched</small></div>';
+    if(night) return '<div class="tile ncard" aria-label="'+esc(m.title)+', '+pct+' percent watched">'+(src?'<img class="thumb" src="'+esc(src)+'" alt="" decoding="async">':'<span class="thumb none"></span>')+'<div class="t"><div class="nap">Jellyfin</div><b>'+esc(m.title)+'</b><i>'+pct+'% watched</i><span class="nbar"><i style="width:'+pct+'%"></i></span></div></div>';
+    return '<div class="tile show" aria-label="'+esc(m.title)+', '+pct+' percent watched"><div class="face">'+(src?'<img src="'+esc(src)+'" alt="">':'<span class="no-art">'+esc(m.title)+'</span>')+'<span class="bar"><i style="width:'+pct+'%"></i></span></div><div class="caption"><b>'+esc(m.title)+'</b><span>'+pct+'% watched</span></div></div>';
   }
-  root.Entertainment={resume:resume,resumeHTML:resumeHTML,dockItems:dockItems,dockHTML:dockHTML,icon:icon,open:open,close:closePage,back:back,move:move,paint:paint,activate:activate,status:status,filter:filter,fixture:fixture};
+  root.Entertainment={design:design,resume:resume,resumeHTML:resumeHTML,dockItems:dockItems,dockHTML:dockHTML,icon:icon,open:open,close:closePage,back:back,move:move,paint:paint,activate:activate,status:status,filter:filter,fixture:fixture};
   if(typeof module!=="undefined"&&module.exports)module.exports=root.Entertainment;
 }(typeof window!=="undefined"?window:this));
