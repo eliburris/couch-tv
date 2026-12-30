@@ -1,0 +1,14 @@
+# Example for a host-installed Caddy process, NOT an internet-facing deployment.
+# Replace hostname and bind address with a real private LAN hostname and local IP.
+# Provision and verify TLS trust on the actual TV before use; do not bypass warnings.
+tv.home.example {
+    bind 192.168.1.10
+    tls internal
+    @ent path /ent-api/*
+    handle @ent {
+        reverse_proxy 127.0.0.1:8780
+    }
+    handle {
+        reverse_proxy 127.0.0.1:5400
+    }
+}

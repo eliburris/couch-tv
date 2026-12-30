@@ -1,0 +1,75 @@
+/* Entertainment pages use the native Couch TV home dock and shelf. */
+html.entertainment #live-section,html.entertainment #np,html.entertainment #np-slot { display:none!important }
+html.entertainment .ent-route .face svg { width:47%;height:47% }
+#entertainment-page[hidden] { display:none!important }
+#entertainment-page { position:fixed;inset:0;z-index:900;overflow:auto;background:#101216;color:#f5f6f8;padding:4vh 5vw;box-sizing:border-box;font-family:inherit;font-size:1.35vw;text-align:left }
+.ent-page-open .home,.ent-page-open .top,.ent-page-open .mood { visibility:hidden }
+.ent-head { display:flex;align-items:center;justify-content:space-between;margin-bottom:2vh }
+.ent-head h1 { font-size:2.6vw;font-weight:650;margin:0;letter-spacing:-.055em }
+.ent-head span,.ent-muted,.ent-note { color:#b0b4be;font-size:1.3vw }
+.ent-hero { background-size:cover;background-position:center 42%;min-height:30vh;display:flex;align-items:flex-end;padding:2vh 2vw;box-sizing:border-box;border-radius:1vw }
+.ent-hero>div { max-width:55vw }
+.ent-hero h2,.ent-intro h2 { font-size:3.6vw;line-height:1.05;letter-spacing:-.055em;margin:.6vh 0 1vh }
+.ent-hero p,.ent-intro p { font-size:1.45vw;line-height:1.45;max-width:48vw;margin:.5vh 0 1vh }
+.ent-meta,.ent-availability { color:#c7ccd5;font-size:1.2vw }
+.ent-row { display:flex;gap:1vw;align-items:flex-start;margin:2vh 0 }
+.ent-control { border:0;border-radius:.65vw;padding:.8vw 1.4vw;background:#282c34;color:#f5f6f8;font:inherit;cursor:pointer;outline:0;flex:none }
+.ent-control.selected { background:#3b414c }
+.ent-control.focus { outline:.15vw solid #fff;outline-offset:.18vw;box-shadow:0 .35vw 1.5vw #0005 }
+.ent-tabs { margin-top:2vh }
+.ent-tabs .ent-control { font-size:1.25vw }
+#entertainment-page h3 { font-size:1.65vw;margin:2vh 0 0 }
+.ent-posters { overflow-x:auto;overflow-y:hidden;padding:.7vw .4vw 1vw;scrollbar-width:none }
+.ent-poster { width:13.1vw;text-align:left;background:none;padding:0;overflow:hidden }
+.ent-poster-art { position:relative;aspect-ratio:2/3;background:#272a31;border-radius:.7vw;overflow:hidden }
+.ent-poster-art img { width:100%;height:100%;object-fit:cover }
+.ent-status { position:absolute;top:.5vw;right:.5vw;min-width:1.65vw;height:1.65vw;line-height:1.65vw;border-radius:50%;background:#12151bdd;text-align:center;font-size:1vw;color:#fff }
+.ent-status.available { color:#ace4ba }
+.ent-poster strong,.ent-poster small { display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:.5vh .35vw }
+.ent-poster strong { font-size:1.25vw }.ent-poster small { color:#b0b4be;font-size:1.05vw }
+.ent-intro { padding:8vh 0 5vh;max-width:60vw }
+.ent-cast-icon svg { width:4vw;height:4vw;color:#bdcadd;margin-bottom:2vh }
+.ent-photo { width:20vw;padding:0;overflow:hidden;background:#222 }
+.ent-photo img { width:100%;aspect-ratio:16/9;object-fit:cover;display:block }
+.ent-fullphoto img { width:100%;height:65vh;object-fit:contain }
+.ent-note:empty { display:none }
+
+/* Ten-foot layout: 16:9 safe margins, six usable tiles and a single content shelf. */
+#entertainment-page { padding:4vh 5vw 5vh;overflow-y:auto;scrollbar-width:none }
+.ent-head { margin-bottom:1.6vh }
+.ent-hero { min-height:27vh;background-color:#171c25;background-position:center 46%;padding:2.5vh 2vw }
+.ent-hero h2 { font-size:3.35vw;max-width:43vw;line-height:1.06 }
+.ent-hero p { font-size:1.23vw;max-width:42vw;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden }
+.ent-head h1 { font-size:2.3vw }
+.ent-tabs { overflow-x:auto;scrollbar-width:none;padding:.35vw .25vw;margin:1.35vh 0 }
+.ent-tabs .ent-control { font-size:1.1vw;padding:.65vw .95vw;background:transparent;color:#b8bec9;border:1px solid transparent }
+.ent-tabs .ent-control.selected { color:#f5f6f8;background:#222832;border-color:#ffffff1f }
+.ent-tabs .ent-control.focus { color:white;outline:.13vw solid white;outline-offset:0 }
+.ent-list-head { display:flex;justify-content:space-between;align-items:center;margin-top:1vh }
+.ent-list-head h3 { margin:0!important }.ent-list-head span { color:#a9b2bf;font-size:1vw }
+.ent-posters { gap:1vw;margin-top:.6vh;padding:.5vw .4vw .8vw }
+.ent-poster { width:12.3vw }
+.ent-poster-art { height:18.45vw;aspect-ratio:auto }
+.ent-poster.focus { box-shadow:none;outline:none }
+.ent-poster.focus .ent-poster-art { outline:.16vw solid white;outline-offset:.2vw }
+.ent-noart { display:block;font-size:1.3vw;padding:1vw;color:#c0c8d2 }
+.ent-note { font-size:1.1vw;line-height:1.5 }
+.ent-episodes,.ent-photos { flex-wrap:wrap;max-width:90vw }
+.ent-episodes .ent-control { max-width:85vw;white-space:normal;text-align:left }
+.ent-entry { max-width:90vw;margin:4vh auto }
+.ent-entry h2 { font-size:2.5vw;margin:0 0 1vh }
+.ent-entry-value { min-height:3vw;background:#222833;color:white;padding:1vw;border-radius:.6vw;overflow-wrap:anywhere }
+.ent-keyboard { flex-wrap:wrap;gap:.5vw;margin:1vh 0 }
+.ent-keyboard .ent-control { font-size:1.1vw;min-width:2.25vw;padding:.5vw .65vw }
+.ent-confirm { padding:1.5vw;background:#242a34;border-radius:1vw;max-width:55vw }
+.ent-answer { white-space:pre-wrap;line-height:1.5;background:#1b2029;padding:1.25vw;border-radius:.8vw;max-width:72vw!important }
+.ent-player h2 { font-size:1.8vw;margin:0 0 1vh }
+#ent-video-host { height:66vh;background:#050608;border-radius:.5vw;display:flex;justify-content:center;align-items:center }
+#ent-video-host video { width:100%;height:100%;object-fit:contain }
+.ent-discover { padding:2vh 0 }.ent-discover h2 { font-size:3vw;margin:0 }
+
+/* Match the native translucent material on the entertainment pages. */
+#entertainment-page { background:linear-gradient(120deg,rgba(12,15,23,.96),rgba(18,20,29,.92));backdrop-filter:blur(2.5rem);-webkit-backdrop-filter:blur(2.5rem) }
+.ent-control:not(.ent-poster) { border-radius:1.1rem;background:rgba(255,255,255,.10) }
+.ent-control.focus:not(.ent-poster) { background:rgba(255,255,255,.89);color:#181923;outline:none }
+.ent-hero,.ent-poster-art { border-radius:1rem }
